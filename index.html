@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACS Morning Report Sources</title>
+<meta name="description" content="Papers, guidelines and evidence summaries referenced in MUSC Division of Acute Care Surgery morning report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F6F7FA;
+    --surface: #FFFFFF;
+    --ink: #11161E;
+    --ink-2: #3D4756;
+    --muted: #6B7686;
+    --rule: #DEE3EB;
+    --rule-soft: #EAEEF3;
+    --accent: #1B4E8F;
+    --accent-soft: #E8EFF9;
+    --on-accent: #FFFFFF;
+    --trauma: #A93B29;
+    --trauma-bg: #F8ECE9;
+    --egs: #7A5600;
+    --egs-bg: #F8F0DD;
+    --stbicu: #45489B;
+    --stbicu-bg: #ECEDF8;
+    --all: #4A5563;
+    --all-bg: #EDF0F4;
+    --shadow: 0 1px 2px rgba(17, 22, 30, .05);
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0D1118;
+      --surface: #141A23;
+      --ink: #E7EBF1;
+      --ink-2: #B7C0CD;
+      --muted: #858F9F;
+      --rule: #232B37;
+      --rule-soft: #1C232D;
+      --accent: #79A9EC;
+      --accent-soft: #16233A;
+      --on-accent: #0D1118;
+      --trauma: #E08B7A;
+      --trauma-bg: #2A1B18;
+      --egs: #D9AE4E;
+      --egs-bg: #261F10;
+      --stbicu: #9497E0;
+      --stbicu-bg: #1B1D33;
+      --all: #9AA5B4;
+      --all-bg: #1D242E;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0D1118;
+    --surface: #141A23;
+    --ink: #E7EBF1;
+    --ink-2: #B7C0CD;
+    --muted: #858F9F;
+    --rule: #232B37;
+    --rule-soft: #1C232D;
+    --accent: #79A9EC;
+    --accent-soft: #16233A;
+    --on-accent: #0D1118;
+    --trauma: #E08B7A;
+    --trauma-bg: #2A1B18;
+    --egs: #D9AE4E;
+    --egs-bg: #261F10;
+    --stbicu: #9497E0;
+    --stbicu-bg: #1B1D33;
+    --all: #9AA5B4;
+    --all-bg: #1D242E;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 40px 72px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(28px, 5.5vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .standfirst {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  /* ---------- post strip ---------- */
+  .post {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .post-main { flex: 1 1 300px; display: flex; flex-direction: column; gap: 11px; }
+  .post h2 {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .addr-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  a.compose {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 8px 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.compose:hover { filter: brightness(1.08); }
+  .addr {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 9px;
+    border-radius: 3px;
+    word-break: break-all;
+    text-decoration: none;
+    user-select: all;
+  }
+  button.copy {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  button.copy:hover { border-color: var(--accent); color: var(--accent); }
+  .post-note { font-size: 13px; color: var(--muted); margin: 0; max-width: 52ch; }
+  .cadence {
+    flex: 0 1 210px;
+    border-left: 1px solid var(--rule-soft);
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cadence dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; }
+  .cadence dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    align-self: center;
+  }
+  .cadence dd { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+  /* ---------- controls ---------- */
+  .controls {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  #q {
+    flex: 1 1 220px;
+    min-width: 0;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 8px 11px;
+  }
+  #q::placeholder { color: var(--muted); }
+  #q:focus, button:focus-visible, a:focus-visible, .chip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .seg { display: flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .seg button {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 0;
+    border-right: 1px solid var(--rule);
+    padding: 8px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .count {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ---------- entries ---------- */
+  .group { margin-top: 34px; }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding-bottom: 9px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .group-date {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+    color: var(--ink);
+  }
+  .group-day {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .group-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .group .entry:last-child { border-bottom: 0; padding-bottom: 4px; }
+  .entry-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 2px;
+    border: 0;
+    cursor: pointer;
+    font-feature-settings: normal;
+  }
+  .chip[data-svc="Trauma"] { color: var(--trauma); background: var(--trauma-bg); }
+  .chip[data-svc="EGS"] { color: var(--egs); background: var(--egs-bg); }
+  .chip[data-svc="STBICU"] { color: var(--stbicu); background: var(--stbicu-bg); }
+  .chip[data-svc="All"] { color: var(--all); background: var(--all-bg); }
+  .topic-link {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .topic-link:hover { color: var(--accent); text-decoration: underline; }
+  .kind {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .citation {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+  }
+  .citation a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .citation a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .note { margin: 0; font-size: 14px; color: var(--ink-2); max-width: 66ch; }
+  .byline { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .empty {
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ---------- topic index ---------- */
+  .index { margin-top: 52px; padding-top: 26px; border-top: 1px solid var(--rule); }
+  .index h2 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .index p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); max-width: 58ch; }
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic-tag {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 4px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .topic-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .topic-tag .n {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .topic-tag[data-has="1"] { border-color: var(--accent); }
+  .topic-tag[data-has="1"] .n { color: var(--accent); }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-soft);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  @media (max-width: 560px) {
+    .cadence { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule-soft); padding-top: 14px; flex-basis: 100%; }
+    .count { margin-left: 0; flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">MUSC Division of Acute Care Surgery</div>
+    <h1>Morning Report Sources</h1>
+    <p class="standfirst">Papers, guidelines and evidence summaries referenced in morning report, posted so that anyone who wants to go back to the primary source can. Trauma, emergency general surgery and STBICU.</p>
+  </header>
+
+  <section class="post">
+    <div class="post-main">
+      <h2>Post a source</h2>
+      <div class="addr-row">
+        <a class="compose" id="composeBtn" href="#">Post a source by email</a>
+        <span class="addr" id="addr">musc.acs.amreport@gmail.com</span>
+        <button class="copy" id="copyBtn" type="button">Copy address</button>
+      </div>
+      <p class="post-note">The button opens a new email with the three lines already in it - topic, link, one sentence on why it matters. A paper, a guideline, an OpenEvidence answer all work. On webmail, copy the address instead. Posts appear on the board the next morning.</p>
+    </div>
+    <div class="cadence">
+      <dl>
+        <dt>Report</dt>
+        <dd>Mon, Wed, Thu, Fri</dd>
+        <dt>Board</dt>
+        <dd>Daily, 0900</dd>
+        <dt>Cases</dt>
+        <dd>Stay in the room</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search topic, citation or author" autocomplete="off">
+    <div class="seg" role="group" aria-label="Filter by service">
+      <button type="button" data-svc="" aria-pressed="true">All</button>
+      <button type="button" data-svc="Trauma" aria-pressed="false">Trauma</button>
+      <button type="button" data-svc="EGS" aria-pressed="false">EGS</button>
+      <button type="button" data-svc="STBICU" aria-pressed="false">STBICU</button>
+    </div>
+    <div class="seg" id="groupSeg" role="group" aria-label="Group entries">
+      <button type="button" data-group="date" aria-pressed="true">By date</button>
+      <button type="button" data-group="topic" aria-pressed="false">By topic</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main id="board"></main>
+
+  <section class="index">
+    <h2>Topic board</h2>
+    <p>The rotating topic list. Outlined topics have at least one source posted - select any topic to filter the board.</p>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <footer>
+    <div>Sources are posted as links and citations, not as article PDFs. Reach full text through the MUSC library proxy.</div>
+    <div>No patient identifiers on this page. Case detail belongs in report, not here.</div>
+  </footer>
+</div>
+
+<script>
+  /* ENTRIES-START - the board's data. The daily sweep appends objects here and commits. */
+  const ENTRIES = [
+    {
+      session: "2026-09-11",
+      topic: "Adhesive small bowel obstruction",
+      service: "EGS",
+      kind: "OpenEvidence",
+      citation: "OpenEvidence. Adhesiolysis approaches for SBO: laparoscopic versus open. Accessed 12 September 2026.",
+      url: "https://www.openevidence.com/ask/01581efa-8efe-4ad6-abdb-059fb28115cc",
+      note: "Laparoscopy buys faster recovery in selected patients but no long-term advantage - the LASSO trial found no difference in recurrence, incisional hernia or quality of life at five years, and the registry data favoring laparoscopy is heavily confounded by who gets offered it.",
+      poster: "Dan Holena"
+    },
+    {
+      session: "2026-09-11",
+      topic: "Adhesive small bowel obstruction",
+      service: "EGS",
+      kind: "Trial",
+      citation: "Zielinski MD, Haddad NN, Cullinane DC, et al. Multi-institutional, prospective, observational study comparing the Gastrografin challenge versus standard treatment in adhesive small bowel obstruction. J Trauma Acute Care Surg. 2017;83(1):47-54.",
+      url: "https://doi.org/10.1097/TA.0000000000001499",
+      note: "EAST SBO Workgroup, 316 patients. The Gastrografin protocol had lower rates of exploration (20.8% vs 44.1%) and bowel resection (6.9% vs 21.0%) and a shorter stay, with similar complications - observational, level III, so association rather than causality.",
+      poster: "Dan Holena"
+    },
+    {
+      session: "2026-09-11",
+      topic: "Adhesive small bowel obstruction",
+      service: "EGS",
+      kind: "OpenEvidence",
+      citation: "OpenEvidence. SBO recurrence risk comparison: operative versus non-operative management of adhesive small bowel obstruction. Accessed 12 September 2026.",
+      url: "https://www.openevidence.com/ask/6f76e30c-408b-4ec8-8135-4d65b27ce3b3",
+      note: "Operative management is consistently associated with lower long-term recurrence, at the cost of higher complication rates, longer stay and higher cost, with no overall mortality difference - and non-operative recurrence compounds, rising from 19.2% at five years after a first episode to 48.0% after a third.",
+      poster: "Dan Holena"
+    }
+  ];
+  /* ENTRIES-END */
+
+  const TOPICS = ["Gastrostomy and jejunostomy tubes","Complex diverticulitis","Penetrating neck trauma","Resuscitative thoracotomy","Hemothorax management","Transpelvic GSW","Total parenteral nutrition","Space medicine","Arterial vascular trauma","Volume responsiveness","Management of the open abdomen","Groin hernias","Military medicine","Electrocautery","Traumatic flank hernia","Liver trauma","Enterocutaneous fistula","Transabdominal GSW","Distal ileal anastomosis","Blunt agonal resuscitation","Blunt cerebrovascular injury","GU trauma","EGS in ESLD - MELD/Mayo scoring systems","Trauma Whipple","Emergency airway","Cardiac injuries","Rib fixation","Surgical language","Meckel's diverticulum","TBI - ICP management","Shock","Abdominal compartment syndrome","Pulmonary trauma","Compartment syndrome","Perirectal abscess","Femoral hernia","Chest tubes","Tourniquets","Intraoperative cholangiogram","Peptic ulcer disease","Blunt polytrauma","Diaphragm injuries","Adhesive small bowel obstruction"];
+
+  let svcFilter = "";
+  let text = "";
+  let groupMode = "date";
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const dt = iso => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  };
+  const fmtLong = iso => dt(iso).toLocaleDateString("en-US",
+    { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const fmtDay = iso => dt(iso).toLocaleDateString("en-US",
+    { weekday: "long", timeZone: "UTC" });
+  const fmtShort = iso => dt(iso).toLocaleDateString("en-US",
+    { month: "short", day: "numeric", timeZone: "UTC" });
+
+  function matches(e) {
+    if (svcFilter && e.service !== svcFilter && e.service !== "All") return false;
+    if (!text) return true;
+    const hay = (e.topic + " " + e.citation + " " + (e.note || "") + " " + e.poster).toLowerCase();
+    return hay.includes(text);
+  }
+
+  function entryHTML(e, mode) {
+    const lead = mode === "topic"
+      ? '<span class="kind">' + esc(e.session ? fmtShort(e.session) : "Starter") + '</span>'
+      : '<button class="topic-link" type="button" data-topic="' + esc(e.topic) + '">' + esc(e.topic) + '</button>';
+    return '<article class="entry">' +
+      '<div class="entry-top">' +
+        '<button class="chip" type="button" data-svc="' + esc(e.service) + '">' + esc(e.service) + '</button>' +
+        lead +
+        '<span class="kind">' + esc(e.kind) + '</span>' +
+      '</div>' +
+      '<p class="citation">' + (e.url
+        ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.citation) + '</a>'
+        : esc(e.citation)) + '</p>' +
+      (e.note ? '<p class="note">' + esc(e.note) + '</p>' : '') +
+      '<div class="byline">Posted by ' + esc(e.poster) + '</div>' +
+    '</article>';
+  }
+
+  function groupBlock(head, sub, meta, items, mode) {
+    return '<section class="group">' +
+      '<div class="group-head">' +
+        '<span class="group-date">' + esc(head) + '</span>' +
+        (sub ? '<span class="group-day">' + esc(sub) + '</span>' : '') +
+        '<span class="group-meta">' + esc(meta) + '</span>' +
+      '</div>' +
+      items.map(e => entryHTML(e, mode)).join("") +
+    '</section>';
+  }
+
+  function render() {
+    const shown = ENTRIES.filter(matches);
+    const board = document.getElementById("board");
+    const n = k => k + (k === 1 ? " source" : " sources");
+    let html = "";
+
+    if (groupMode === "topic") {
+      const topics = [...new Set(shown.map(e => e.topic))].sort((a, b) => a.localeCompare(b));
+      for (const t of topics) {
+        const items = shown.filter(e => e.topic === t)
+          .sort((a, b) => (b.session || "").localeCompare(a.session || ""));
+        html += groupBlock(t, "", n(items.length), items, "topic");
+      }
+    } else {
+      const sessions = [...new Set(shown.filter(e => e.session).map(e => e.session))].sort().reverse();
+      for (const s of sessions) {
+        const items = shown.filter(e => e.session === s);
+        html += groupBlock(fmtLong(s), fmtDay(s), n(items.length), items, "date");
+      }
+      const seeds = shown.filter(e => !e.session);
+      if (seeds.length) {
+        html += groupBlock("Starter references", "not tied to a session", n(seeds.length), seeds, "date");
+      }
+    }
+
+    if (!shown.length) {
+      html = '<p class="empty">Nothing matches that filter yet. Clear the search, or be the first to post something on it.</p>';
+    }
+
+    board.innerHTML = html;
+    document.getElementById("count").textContent =
+      shown.length + " of " + ENTRIES.length + (ENTRIES.length === 1 ? " source" : " sources");
+  }
+
+  function renderTopics() {
+    const counts = {};
+    for (const e of ENTRIES) counts[e.topic] = (counts[e.topic] || 0) + 1;
+    document.getElementById("topics").innerHTML = TOPICS.map(t =>
+      '<button class="topic-tag" type="button" data-topic="' + esc(t) + '" data-has="' + (counts[t] ? 1 : 0) + '">' +
+      esc(t) + '<span class="n">' + (counts[t] || 0) + '</span></button>'
+    ).join("");
+  }
+
+  document.getElementById("q").addEventListener("input", ev => {
+    text = ev.target.value.trim().toLowerCase();
+    render();
+  });
+
+  document.querySelectorAll(".seg button[data-svc]").forEach(b => {
+    b.addEventListener("click", () => {
+      svcFilter = b.dataset.svc;
+      document.querySelectorAll(".seg button[data-svc]").forEach(x =>
+        x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.querySelectorAll("#groupSeg button").forEach(b => {
+    b.addEventListener("click", () => {
+      groupMode = b.dataset.group;
+      document.querySelectorAll("#groupSeg button").forEach(x =>
+        x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    });
+  });
+
+  document.addEventListener("click", ev => {
+    const t = ev.target.closest("[data-topic]");
+    if (t) {
+      const q = document.getElementById("q");
+      q.value = t.dataset.topic;
+      text = t.dataset.topic.toLowerCase();
+      render();
+      q.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    const c = ev.target.closest(".chip[data-svc]");
+    if (c) {
+      const btn = document.querySelector('.seg button[data-svc="' + c.dataset.svc + '"]');
+      if (btn) btn.click();
+    }
+  });
+
+  const ADDRESS = "musc.acs.amreport@gmail.com";
+  const SUBJECT = "Morning report source";
+  const BODY = [
+    "Topic:",
+    "",
+    "Link:",
+    "",
+    "Why it matters (one line):",
+    ""
+  ].join("\n");
+
+  document.getElementById("composeBtn").href =
+    "mailto:" + ADDRESS +
+    "?subject=" + encodeURIComponent(SUBJECT) +
+    "&body=" + encodeURIComponent(BODY);
+
+  document.getElementById("copyBtn").addEventListener("click", async ev => {
+    const btn = ev.currentTarget;
+    try {
+      await navigator.clipboard.writeText(ADDRESS);
+      btn.textContent = "Copied";
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById("addr"));
+      const s = getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      btn.textContent = "Selected - copy it";
+    }
+    setTimeout(() => { btn.textContent = "Copy address"; }, 2000);
+  });
+
+  renderTopics();
+  render();
+</script>
+
+</body>
+</html>
