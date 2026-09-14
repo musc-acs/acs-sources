@@ -458,8 +458,12 @@
 </div>
 
 <script>
-  /* ENTRIES-START - the board's data. The daily sweep appends objects here and commits. */
-  const ENTRIES = [
+  /* Live data is loaded from entries.json at DATA_URL (a Dropbox shared file the daily sweep
+     overwrites). The inline ENTRIES and TOPICS below are the fallback shown if that fetch fails,
+     so the board never renders empty. Nothing here needs a commit when new sources are posted. */
+  const DATA_URLS = ["https://www.dropbox.com/scl/fi/sqhnesim3fs9lauj9q3mi/entries.json?rlkey=g6g4228cskmoh36zzcrjxfju1&raw=1","https://dl.dropboxusercontent.com/scl/fi/sqhnesim3fs9lauj9q3mi/entries.json?rlkey=g6g4228cskmoh36zzcrjxfju1"];
+  /* ENTRIES-START - fallback snapshot */
+  let ENTRIES = [
     {
       session: "2026-09-11",
       topic: "Adhesive small bowel obstruction",
@@ -493,7 +497,7 @@
   ];
   /* ENTRIES-END */
 
-  const TOPICS = ["Gastrostomy and jejunostomy tubes","Complex diverticulitis","Penetrating neck trauma","Resuscitative thoracotomy","Hemothorax management","Transpelvic GSW","Total parenteral nutrition","Space medicine","Arterial vascular trauma","Volume responsiveness","Management of the open abdomen","Groin hernias","Military medicine","Electrocautery","Traumatic flank hernia","Liver trauma","Enterocutaneous fistula","Transabdominal GSW","Distal ileal anastomosis","Blunt agonal resuscitation","Blunt cerebrovascular injury","GU trauma","EGS in ESLD - MELD/Mayo scoring systems","Trauma Whipple","Emergency airway","Cardiac injuries","Rib fixation","Surgical language","Meckel's diverticulum","TBI - ICP management","Shock","Abdominal compartment syndrome","Pulmonary trauma","Compartment syndrome","Perirectal abscess","Femoral hernia","Chest tubes","Tourniquets","Intraoperative cholangiogram","Peptic ulcer disease","Blunt polytrauma","Diaphragm injuries","Adhesive small bowel obstruction"];
+  let TOPICS = ["Gastrostomy and jejunostomy tubes","Complex diverticulitis","Penetrating neck trauma","Resuscitative thoracotomy","Hemothorax management","Transpelvic GSW","Total parenteral nutrition","Space medicine","Arterial vascular trauma","Volume responsiveness","Management of the open abdomen","Groin hernias","Military medicine","Electrocautery","Traumatic flank hernia","Liver trauma","Enterocutaneous fistula","Transabdominal GSW","Distal ileal anastomosis","Blunt agonal resuscitation","Blunt cerebrovascular injury","GU trauma","EGS in ESLD - MELD/Mayo scoring systems","Trauma Whipple","Emergency airway","Cardiac injuries","Rib fixation","Surgical language","Meckel's diverticulum","TBI - ICP management","Shock","Abdominal compartment syndrome","Pulmonary trauma","Compartment syndrome","Perirectal abscess","Femoral hernia","Chest tubes","Tourniquets","Intraoperative cholangiogram","Peptic ulcer disease","Blunt polytrauma","Diaphragm injuries","Adhesive small bowel obstruction"];
 
   let svcFilter = "";
   let text = "";
@@ -665,6 +669,31 @@
 
   renderTopics();
   render();
+
+  // Replace the fallback snapshot with the live file. Any failure leaves the snapshot in place.
+  (async () => {
+    const errors = [];
+    for (const base of DATA_URLS) {
+      if (!base || base.startsWith("__")) continue;
+      try {
+        const res = await fetch(base + (base.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data.entries) || !Array.isArray(data.topics)) throw new Error("bad shape");
+        ENTRIES = data.entries;
+        TOPICS = data.topics;
+        renderTopics();
+        render();
+        const c = document.getElementById("count");
+        if (data.updated) c.title = "Updated " + data.updated;
+        console.info("Live entries loaded:", data.entries.length, "from", new URL(base).host);
+        return;
+      } catch (err) {
+        errors.push(new URL(base).host + ": " + err.message);
+      }
+    }
+    if (errors.length) console.warn("Live entries unavailable, showing snapshot. " + errors.join(" | "));
+  })();
 </script>
 
 </body>
