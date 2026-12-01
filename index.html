@@ -377,6 +377,50 @@
   .topic-tag[data-has="1"] { border-color: var(--accent); }
   .topic-tag[data-has="1"] .n { color: var(--accent); }
 
+  /* ---------- tabs ---------- */
+  .tabs { display: flex; gap: 22px; margin-top: 26px; border-bottom: 1px solid var(--rule); }
+  .tabs button {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 8px 0 10px;
+    cursor: pointer;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  [role="tabpanel"][hidden] { display: none; }
+
+  /* ---------- orientation decks ---------- */
+  .decks-intro { margin: 26px 0 6px; font-size: 14px; color: var(--ink-2); max-width: 66ch; }
+  .deck {
+    display: grid;
+    gap: 6px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .deck-title { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--ink); margin: 0; }
+  .deck-title a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .deck-title a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .deck-open {
+    justify-self: start;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--on-accent);
+    background: var(--accent);
+    border-radius: 3px;
+    padding: 6px 12px;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+  .deck-pending { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .chip[data-svc="NET"] { color: var(--all); background: var(--all-bg); }
+
   footer {
     margin-top: 44px;
     padding-top: 18px;
@@ -406,6 +450,12 @@
     <p class="standfirst">Papers, guidelines and evidence summaries referenced in morning report, posted so that anyone who wants to go back to the primary source can. Trauma, emergency general surgery and STBICU.</p>
   </header>
 
+  <nav class="tabs" role="tablist" aria-label="Board sections">
+    <button type="button" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="true">Sources</button>
+    <button type="button" role="tab" id="tab-decks" aria-controls="panel-decks" aria-selected="false">Orientation decks</button>
+  </nav>
+
+  <div role="tabpanel" id="panel-sources" aria-labelledby="tab-sources">
   <section class="post">
     <div class="post-main">
       <h2>Post a source</h2>
@@ -450,6 +500,12 @@
     <p>The rotating topic list. Outlined topics have at least one source posted - select any topic to filter the board.</p>
     <div class="topics" id="topics"></div>
   </section>
+  </div>
+
+  <div role="tabpanel" id="panel-decks" aria-labelledby="tab-decks" hidden>
+    <p class="decks-intro">Current orientation slide decks for each Acute Care Surgery rotation. Review the deck for your service before your first day.</p>
+    <div id="decks"></div>
+  </div>
 
   <footer>
     <div>Sources are posted as links and citations, not as article PDFs. Reach full text through the MUSC library proxy.</div>
@@ -462,6 +518,13 @@
      overwrites). The inline ENTRIES and TOPICS below are the fallback shown if that fetch fails,
      so the board never renders empty. Nothing here needs a commit when new sources are posted. */
   const DATA_URLS = ["https://www.dropbox.com/scl/fi/sqhnesim3fs9lauj9q3mi/entries.json?rlkey=g6g4228cskmoh36zzcrjxfju1&raw=1","https://dl.dropboxusercontent.com/scl/fi/sqhnesim3fs9lauj9q3mi/entries.json?rlkey=g6g4228cskmoh36zzcrjxfju1"];
+  /* Orientation decks - fallback list; the live list is the "decks" array in entries.json. */
+  let DECKS = [
+    { "service": "Trauma", "title": "Trauma Surgery Rotation Orientation", "audience": "Residents and APPs starting the Trauma rotation", "version": "v2.2", "updated": "2026-09-01", "url": "" },
+    { "service": "EGS", "title": "Emergency General Surgery Rotation Orientation", "audience": "Residents and APPs starting the EGS rotation", "version": "v4.0", "updated": "2026-09-30", "url": "" },
+    { "service": "STBICU", "title": "STBICU Rotation Orientation", "audience": "Residents starting the Surgical Trauma Burn ICU rotation", "version": "v2.1", "updated": "2026-11-30", "url": "" },
+    { "service": "NET", "title": "Night Emergency & Trauma (NET) Rotation Orientation", "audience": "Residents starting the overnight NET rotation (Trauma, EGS, STBICU and Burn cross-cover)", "version": "v2.1", "updated": "2026-09-01", "url": "" }
+  ];
   /* ENTRIES-START - fallback snapshot */
   let ENTRIES = [
       {
@@ -639,7 +702,7 @@
       return;
     }
     const c = ev.target.closest(".chip[data-svc]");
-    if (c) {
+    if (c && !c.closest("#panel-decks")) {
       const btn = document.querySelector('.seg button[data-svc="' + c.dataset.svc + '"]');
       if (btn) btn.click();
     }
@@ -677,6 +740,40 @@
     setTimeout(() => { btn.textContent = "Copy address"; }, 2000);
   });
 
+  function renderDecks() {
+    const el = document.getElementById("decks");
+    if (!DECKS.length) { el.innerHTML = '<p class="empty">No orientation decks posted yet.</p>'; return; }
+    el.innerHTML = DECKS.map(d =>
+      '<article class="deck">' +
+        '<div class="entry-top">' +
+          '<span class="chip" data-svc="' + esc(d.service) + '">' + esc(d.service) + '</span>' +
+          (d.version ? '<span class="kind">' + esc(d.version) + '</span>' : '') +
+          (d.updated ? '<span class="kind">Updated ' + esc(fmtLong(d.updated)) + '</span>' : '') +
+        '</div>' +
+        '<h3 class="deck-title">' + (d.url
+          ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + esc(d.title) + '</a>'
+          : esc(d.title)) + '</h3>' +
+        (d.audience ? '<p class="note">' + esc(d.audience) + '</p>' : '') +
+        (d.url
+          ? '<a class="deck-open" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">Open deck</a>'
+          : '<span class="deck-pending">Link coming soon</span>') +
+      '</article>'
+    ).join("");
+  }
+
+  function showTab(name) {
+    const decks = name === "decks";
+    document.getElementById("tab-sources").setAttribute("aria-selected", String(!decks));
+    document.getElementById("tab-decks").setAttribute("aria-selected", String(decks));
+    document.getElementById("panel-sources").hidden = decks;
+    document.getElementById("panel-decks").hidden = !decks;
+  }
+  document.getElementById("tab-sources").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); showTab("sources"); });
+  document.getElementById("tab-decks").addEventListener("click", () => { history.replaceState(null, "", "#decks"); showTab("decks"); });
+  window.addEventListener("hashchange", () => showTab(location.hash === "#decks" ? "decks" : "sources"));
+  showTab(location.hash === "#decks" ? "decks" : "sources");
+
+  renderDecks();
   renderTopics();
   render();
 
@@ -692,6 +789,7 @@
         if (!Array.isArray(data.entries) || !Array.isArray(data.topics)) throw new Error("bad shape");
         ENTRIES = data.entries;
         TOPICS = data.topics;
+        if (Array.isArray(data.decks)) { DECKS = data.decks; renderDecks(); }
         renderTopics();
         render();
         const c = document.getElementById("count");
